@@ -9,6 +9,10 @@ from tempfile import TemporaryDirectory
 # TODO: Pull this from archive.tira.io
 EXAMPLE_RETRIEVAL_ENGINE = {
     "linux/amd64": {
+        "rank-fusion": {
+            "image": "felixboehme-rank-fusion:latest",
+            "command": "/index-and-retrieve.py --output $outputDir",
+            },
         "naive-search": {
             "image": "ghcr.io/reneuir/lsr-benchmark/naive-search:amd64-4b508-a8fba",
             "command": "/build-and-search-naive-index.py --dataset $inputDataset --use-u32 true --embedding $embeddings --output $outputDir"
