@@ -1,0 +1,4 @@
+numpy
+lsr_benchmark
+tirex-tracker>=0.2.24
+click
