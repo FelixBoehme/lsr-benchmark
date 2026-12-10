@@ -16,6 +16,7 @@ from pathlib import Path
 from lsr_benchmark.datasets import (
     TIRA_DATASET_ID_TO_IR_DATASET_ID,
     IR_DATASET_TO_TIRA_DATASET,
+    MISSING_QUERIES,
     all_datasets,
     all_dense_embeddings,
     all_embeddings,
@@ -54,9 +55,13 @@ def export_queries(dataset_id: str, target_dir: Path) -> None:
         for i, dset in enumerate(individual_datasets):
             prefix = f"d{i}"
             ir_dataset = ir_datasets.load(TIRA_DATASET_ID_TO_IR_DATASET_ID[dset])
+            missing_queries = MISSING_QUERIES.get(dset, {})
 
             for q in ir_dataset.queries_iter():
                 qid = str(q.query_id)
+
+                if qid in missing_queries:
+                    continue
 
                 if behaviour == DuplicateBehaviour.FAIL:
                     if qid in seen_ids:

@@ -121,3 +121,10 @@ SUPPORTED_IR_DATASETS = sorted(list(TIRA_DATASET_ID_TO_IR_DATASET_ID.keys()) + [
 
 def all_ir_datasets():
     return sorted([TIRA_DATASET_ID_TO_IR_DATASET_ID[i] for i in all_datasets() if i in TIRA_DATASET_ID_TO_IR_DATASET_ID and TIRA_DATASET_ID_TO_IR_DATASET_ID[i]])
+
+
+MISSING_QUERIES = {
+    "trec-robust-2004-fold-4-20250926-test": {"672"},
+    "trec-19-web-20251008-test": {95, 100},
+    "trec-28-misinfo-20251008_1-test": {14},
+}
