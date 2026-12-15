@@ -13,6 +13,10 @@ EXAMPLE_RETRIEVAL_ENGINE = {
             "image": "felixboehme-rank-fusion:latest",
             "command": "/index-and-retrieve.py --output $outputDir",
             },
+        "pyterrier-lexical-retrieval": {
+            "image": "felixboehme-pyterrier-lexical-retrieval:latest",
+            "command": "/index-and-retrieve.py --dataset $inputDataset --output $outputDir --index $embeddings",
+            },
         "naive-search": {
             "image": "ghcr.io/reneuir/lsr-benchmark/naive-search:amd64-4b508-a8fba",
             "command": "/build-and-search-naive-index.py --dataset $inputDataset --use-u32 true --embedding $embeddings --output $outputDir"
